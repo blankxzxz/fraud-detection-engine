@@ -1,19 +1,30 @@
-﻿# Python & Caches
-__pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-.venv/
-venv/
-env/
 
-# Raw Datasets (Exceeds GitHub 100MB limit & violates data hygiene)
-*.csv
-data/
-creditcard/
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
 
-# OS & Editor Artifacts
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+# Excel and other datasets
+*.xlsx
+*.xls
+*.parquet
+*.jsonl
+
+# ML model artifacts
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.h5
+*.onnx
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
