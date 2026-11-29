@@ -1,30 +1,48 @@
+$gitignore = @'
+# Python & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
 
-# Environment variables and secrets
+# Build Artifacts
+dist/
+build/
+*.egg-info/
+
+# Environment Variables & Logs
 .env
 .env.*
 !.env.example
+*.log
 
-# Excel and other datasets
+# Raw Datasets (Prevents 100MB+ Git bloat & data leakage)
+*.csv
 *.xlsx
 *.xls
 *.parquet
 *.jsonl
+data/
+creditcard/
 
-# ML model artifacts
+# ML Model Artifacts (Ignore experiments, track only release binary)
 *.pkl
 *.joblib
 *.pt
 *.pth
 *.h5
 *.onnx
+!models/fraud_detector_v2.joblib
 
-# Logs
-*.log
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+'@
 
-# Jupyter
-.ipynb_checkpoints/
-
-# Build artifacts
-dist/
-build/
-*.egg-info/
+[System.IO.File]::WriteAllText("$PWD\.gitignore", $gitignore, [System.Text.UTF8Encoding]::new($false))
