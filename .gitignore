@@ -1,0 +1,19 @@
+﻿# Python & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Raw Datasets (Exceeds GitHub 100MB limit & violates data hygiene)
+*.csv
+data/
+creditcard/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
